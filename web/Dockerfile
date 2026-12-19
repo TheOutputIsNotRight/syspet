@@ -7,3 +7,4 @@ USER 101
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY *.html *.css *.js /site/
+COPY art /site/art
