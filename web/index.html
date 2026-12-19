@@ -6,57 +6,125 @@
   <title>Miro</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="live" id="stage">
+<body class="live">
 
-<!-- Miro. Each photo belongs to the poses in its class list: see showPose(). -->
-<section class="miro">
-  <div class="photo">
-    <img class="only happy" src="art/miro-open.jpg" alt="Miro, a long-haired black and white cat">
-    <img class="only tired feverish" src="art/miro-half.jpg" alt="Miro with half-closed eyes">
-    <img class="only sleeping" src="art/miro-closed.jpg" alt="Miro asleep">
-    <img class="only hungry" src="art/miro-big.jpg" alt="Miro staring with huge pupils">
-    <img class="only scared" src="art/miro-wide.jpg" alt="Miro with wide, frightened eyes">
-    <img class="only worried" src="art/miro-aside.jpg" alt="Miro looking sideways">
-  </div>
-  <div class="light"></div>
-  <div class="speech" aria-live="polite">
-    <p class="mood"><span id="face">=(u.u#)=</span> <span id="mood">waking up</span> <span id="habit" hidden>“Post!”</span></p>
-    <p id="says">Give me a moment.</p>
-    <p id="why">Waiting for the first measurement.</p>
-  </div>
+<!-- The house. Every position is a pixel of the original painting (2576 x 1449),
+     in the SVG and in the --x, --y, --w numbers of the HTML pieces.
+     Anything with class "only" is shown just for the poses in its class list. -->
+<div id="street">
+<div id="house">
+<svg viewBox="0 0 2576 1449" role="img" aria-label="Miro the cat and Roy the dog in a house whose rooms show the state of the computer">
+  <defs>
+    <clipPath id="book-clip">
+      <rect class="shelf" x="1628" y="806" height="68"/><rect class="shelf" x="1628" y="740" height="66"/>
+      <rect class="shelf" x="1628" y="675" height="65"/><rect class="shelf" x="1628" y="612" height="63"/>
+    </clipPath>
+    <!-- A bumpy edge, so the top of the biscuits does not look cut with a knife -->
+    <clipPath id="biscuit-clip"><path id="biscuit-level" d="M440 12Q452-6 466 8Q482-10 500 6Q514-8 530 8Q548-10 562 6Q578-8 594 8L606 12V260H440Z"/></clipPath>
+    <path id="tube-1" d="M886 950V1010Q890 1062 940 1066Q1002 1070 1003 1130V1250"/>
+    <path id="tube-2" d="M963 950V1010Q968 1062 1020 1080Q1092 1098 1093 1150Q1096 1204 1130 1214Q1174 1226 1173 1290"/>
+    <g id="envelope"><rect x="-16" y="-11" width="32" height="22" rx="2" fill="#f7dfa5" stroke="#4a3328" stroke-width="2.5"/><path d="M-16-10L0 3L16-10" fill="none" stroke="#4a3328" stroke-width="2.5"/></g>
+  </defs>
+
+  <!-- Outside. Roy and the porch are part of these two paintings. -->
+  <image class="outside" href="art/house-dusk.jpg" width="2576" height="1449"/>
+  <image class="outside only scared" href="art/house-storm.jpg" width="2576" height="1449"/>
+
+  <!-- Attic: the last hour of CPU as stars, then the prediction as dots -->
+  <path id="past" fill="none" stroke="#ffe9a8" stroke-width="3"/>
+  <path id="future" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g id="stars" fill="#fff3c4"></g>
+
+  <!-- Kitchen: the stove is the CPU -->
+  <image href="art/kitchen-calm.jpg" x="190" y="543" width="462" height="393"/>
+  <image id="fire" href="art/kitchen-hot.jpg" x="190" y="543" width="462" height="393"/>
+  <g id="needle"><path d="M395 669L434 673L395 677Z" fill="#c9382f" stroke="#3b2a24" stroke-width="2" stroke-linejoin="round"/></g>
+  <circle cx="401" cy="673" r="6" fill="#8b8580" stroke="#3b2a24" stroke-width="2"/>
+  <text id="dial" x="401" y="706" text-anchor="middle" font-size="25"></text>
+  <rect id="mercury" x="551" width="8" fill="#d8392f"/>
+  <text id="temp" x="620" text-anchor="middle" font-size="23"></text>
+
+  <!-- Living room: Miro -->
+  <image class="only happy hungry feverish worried sleeping" href="art/living-happy.jpg" x="677" y="543" width="757" height="393"/>
+  <image class="only tired" href="art/living-tired.jpg" x="677" y="543" width="757" height="393"/>
+  <image class="only scared" href="art/living-scared.jpg" x="677" y="543" width="757" height="393"/>
+
+  <!-- Four moods redraw his eyes over the painting -->
+  <g class="only hungry feverish worried sleeping" fill="#383332"><ellipse cx="1148" cy="672" rx="13" ry="9"/><ellipse cx="1185" cy="672" rx="13" ry="9"/></g>
+  <g class="only happy blink" fill="#383332" stroke="#e8dccb" stroke-width="2"><ellipse cx="1148" cy="672" rx="11" ry="8" stroke="none"/><ellipse cx="1185" cy="672" rx="11" ry="8" stroke="none"/><path d="M1140 673q8 5 17 0M1177 673q8 5 17 0" fill="none"/></g>
+  <g class="only sleeping" fill="none" stroke="#f1e6d6" stroke-width="3" stroke-linecap="round"><path d="M1138 671q10 8 20 1M1175 672q10 7 20-1"/></g>
+  <g class="only sleeping zzz" fill="#fff6dd" stroke="#4a2a24" stroke-width="6" paint-order="stroke"><text x="1096" y="640" font-size="36">z</text><text x="1066" y="610" font-size="50">Z</text></g>
+  <g class="only hungry"><g fill="#a6cf38" stroke="#1d1817" stroke-width="2"><circle cx="1148" cy="671" r="11"/><circle cx="1185" cy="671" r="11"/></g><g fill="#1d1817"><circle cx="1148" cy="672" r="7.5"/><circle cx="1185" cy="672" r="7.5"/></g><g fill="#fff"><circle cx="1151" cy="668" r="2.6"/><circle cx="1188" cy="668" r="2.6"/></g>
+    <path d="M1157 694Q1166 690 1175 694Q1174 707 1166 707Q1158 707 1157 694Z" fill="#8a3238" stroke="#2b1c1a" stroke-width="2"/>
+    <path d="M930 868H1026L1012 908H944Z" fill="#3a9c93" stroke="#2b2320" stroke-width="4" stroke-linejoin="round"/><ellipse cx="978" cy="868" rx="48" ry="10" fill="#236a64" stroke="#2b2320" stroke-width="4"/></g>
+  <g class="only feverish"><path d="M1140 665L1156 672L1140 679M1193 665L1177 672L1193 679" fill="none" stroke="#f1e6d6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#e8452f" opacity=".5"><ellipse cx="1138" cy="692" rx="11" ry="6"/><ellipse cx="1195" cy="692" rx="11" ry="6"/></g>
+    <g transform="rotate(24 1172 694)"><rect x="1172" y="691" width="46" height="7" rx="3.5" fill="#fff" stroke="#2b2320" stroke-width="2"/><path d="M1178 694.500H1206" stroke="#d8392f" stroke-width="2.500"/></g>
+    <path d="M1226 640q9 13 0 18q-9-5 0-18ZM1106 634q9 13 0 18q-9-5 0-18Z" fill="#8fd3ea" stroke="#2b2320" stroke-width="2"/></g>
+  <g class="only worried"><g fill="#b9d84a" stroke="#1d1817" stroke-width="2"><ellipse cx="1148" cy="673" rx="11" ry="8"/><ellipse cx="1185" cy="673" rx="11" ry="8"/></g><circle cx="1153" cy="670" r="4" fill="#1d1817"/><circle cx="1190" cy="670" r="4" fill="#1d1817"/>
+    <path d="M1136 662L1157 654M1197 662L1176 654" stroke="#f1e6d6" stroke-width="3" stroke-linecap="round"/><path d="M1151 689H1182V699H1151Z" fill="#f3e7d4"/><path d="M1154 696q4-5 8 0t8 0t8 0" fill="none" stroke="#2b1c1a" stroke-width="2.500" stroke-linecap="round"/></g>
+
+  <!-- Library: memory fills the shelves with books -->
+  <image href="art/library.jpg" x="1460" y="543" width="451" height="393"/>
+  <image href="art/books.jpg" x="1628" y="612" width="158" height="262" clip-path="url(#book-clip)"/>
+
+  <!-- Pantry: the disk fills the jar with biscuits -->
+  <image href="art/pantry-calm.jpg" x="190" y="965" width="552" height="385"/>
+  <g clip-path="url(#biscuit-clip)"><image href="art/biscuits.webp" x="445" y="1095" width="157" height="230"/></g>
+  <path id="jar-limit" d="M446 0Q523 14 600 0" fill="none" stroke="#c9382f" stroke-width="4"/>
+  <image id="overflow" href="art/pantry-full.jpg" x="190" y="965" width="552" height="385"/>
+
+  <!-- Hallway: the network is the post, zombies are fleas -->
+  <image href="art/hall.jpg" x="768" y="965" width="600" height="385"/>
+  <svg x="768" y="965" width="600" height="385" viewBox="768 965 600 385"><g id="post"></g></svg>
+  <rect x="877" y="1162" width="51" height="53" rx="6" fill="#f6eedd"/>
+  <text x="902" y="1184" text-anchor="middle" font-size="21">Fleas</text><text id="fleas" x="902" y="1208" text-anchor="middle" font-size="25"></text>
+
+  <g id="fireflies" fill="#ffe88a"><circle cx="85" cy="1195" r="6"/><circle cx="118" cy="940" r="5"/><circle cx="2100" cy="1200" r="6"/><circle cx="2330" cy="535" r="5"/><circle cx="2533" cy="1166" r="6"/><circle cx="2095" cy="570" r="4"/></g>
+</svg>
+
+<h1 class="sr">SysPet</h1>
+<button class="pill" id="sound" type="button" aria-pressed="false" style="--x:2030;--y:44;--w:248;--h:102">Sound off</button>
+<a class="pill" href="report.html" style="--x:2290;--y:44;--w:246;--h:102">Last hour</a>
+
+<div class="plate" id="next" style="--x:490;--y:396;--w:152;--h:88"></div>
+<div class="plate" id="cpu" style="--x:508;--y:828;--w:114;--h:78"></div>
+<div class="plate" id="mem" style="--x:1472;--y:661;--w:120;--h:82"></div>
+<div class="plate" id="disk" style="--x:615;--y:1064;--w:116;--h:82"></div>
+<div class="plate" id="net" style="--x:1148;--y:1072;--w:138;--h:80"></div>
+<div class="plate" id="guard" style="--x:1410;--y:1088;--w:132;--h:80"></div>
+
+<section id="bubble" aria-live="polite">
+  <p id="says">Give me a moment.</p>
+  <p id="why">Waiting for the first measurement.</p>
+  <p class="mood"><span id="face">=(u.u#)=</span> <span id="mood">waking up</span></p>
 </section>
+<p id="post-call" hidden>Post!</p>
 
+<section id="board" style="--x:2170;--y:797;--w:302;--h:481">
+  <h2>Last 5 alerts</h2>
+  <ol id="alerts"></ol>
+</section>
+<p id="updated" role="status"></p>
+</div>
+</div>
+
+<!-- The same facts as text, with the limits and the brain's reasons -->
 <main>
-  <header>
-    <h1>SysPet</h1>
-    <p id="updated" role="status"></p>
-    <nav><button id="sound" type="button" aria-pressed="false">Sound off</button><a href="report.html">Last hour</a></nav>
-  </header>
-
-  <!-- Filled by instruments.js: one brass gauge per number -->
-  <section id="gauges" aria-label="What Miro feels"></section>
-
-  <section class="recorder">
-    <svg id="chart" viewBox="0 0 900 172" role="img" aria-label="CPU in the last hour and the prediction"></svg>
+  <section>
+    <h2>What Miro feels</h2>
+    <div id="meters"></div>
+  </section>
+  <section>
+    <h2>What he expects in <span id="ahead">30</span> minutes</h2>
     <table id="predictions"></table>
     <p id="memory"></p>
-  </section>
-
-  <section class="door">
-    <figure id="roy">
-      <img src="art/roy.jpg" alt="Roy, a big black dog with a white chest">
-      <figcaption><b>Roy</b> <span id="guard">All quiet</span></figcaption>
-    </figure>
-    <div class="logbook">
-      <h2>Last 5 alerts</h2>
-      <ol id="alerts"></ol>
-    </div>
   </section>
 </main>
 
 <script src="data.js"></script>
 <script src="moods.js"></script>
-<script src="instruments.js"></script>
+<script src="house.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
