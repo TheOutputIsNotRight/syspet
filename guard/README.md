@@ -7,6 +7,7 @@ Watches our own machine for suspicious events. Any event makes Miro scared for
 |---|---|
 | `guard.sh` | the four checks, one function each |
 | `known-processes.txt` | programs that may use a lot of CPU |
+| `known-ports.txt` | ports that are ours, such as the web page |
 | `hardening.yml` | safety rules applied to every container |
 
 ## The checks
@@ -44,6 +45,9 @@ WSL has no `auth.log` until you run `sudo apt install rsyslog` and start it with
 
 - **Watch another file:** add it to `WATCHED`, then delete the old fingerprints
   with `docker compose exec guard rm /data/guard/hashes.txt` and rebuild.
-- **Trust a program:** add its name to `known-processes.txt` and rebuild.
-- **Alert on a new user logging in:** copy `check_ports` and replace the `ss` line
-  with `ps -eo tty=,user= | grep -v '^?' | sort -u`.
+- **Trust a program or a port:** add it to `known-processes.txt` or
+  `known-ports.txt` and rebuild.
+- **Alert when a new user runs programs:** copy `list_ports` and `check_ports` as
+  `list_users` and `check_users`, with their own file instead of `$PORTS`. The list is
+  `ps -eo uid= | sort -u`. Call `check_users` in the loop, and save the first list
+  before it. Try it with `sudo -u nobody sleep 30`.

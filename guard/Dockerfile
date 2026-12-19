@@ -6,6 +6,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends procps iproute2
 
 RUN mkdir /data && chown 1000:1000 /data
 
-COPY guard.sh known-processes.txt /app/
+COPY guard.sh known-*.txt /app/
 USER 1000
 CMD ["bash", "/app/guard.sh"]

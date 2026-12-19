@@ -35,8 +35,9 @@ check_logins() {
 }
 
 # 2. Listening ports: compare with the list from the last patrol.
+#    Our own page is in known-ports.txt, so restarting it is not suspicious.
 list_ports() {
-  ss -tln | awk 'NR > 1 { print $4 }' | sort -u
+  ss -tln | awk 'NR > 1 { print $4 }' | grep -vxF -f "$HERE/known-ports.txt" | sort -u
 }
 check_ports() {
   local port
