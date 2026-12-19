@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miro's last hour</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="report">
+<main>
+  <header>
+    <p class="brand">SysPet</p>
+    <nav><a href="index.html">Back to Miro</a><button type="button" onclick="print()">Print</button></nav>
+  </header>
+
+  <section>
+    <h1 id="headline">Reading the diary…</h1>
+    <p id="period" class="quiet"></p>
+  </section>
+
+  <section>
+    <h2>How the senses felt</h2>
+    <div id="strip" class="strip" aria-hidden="true"></div>
+    <div id="key" class="key"></div>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <table class="numbers">
+      <thead><tr><th>Metric</th><th>Lowest</th><th>Average</th><th>Highest</th><th>Limit</th></tr></thead>
+      <tbody id="numbers"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Minute by minute</h2>
+    <div id="charts"></div>
+  </section>
+
+  <section>
+    <h2>What the brain expects next</h2>
+    <table class="numbers" id="predictions"></table>
+  </section>
+
+  <section>
+    <h2>Alerts in this hour</h2>
+    <table class="numbers" id="alerts"></table>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="moods.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
