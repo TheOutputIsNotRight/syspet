@@ -1,0 +1,4 @@
+# Scripts run on Linux: always keep Linux line endings, even on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
