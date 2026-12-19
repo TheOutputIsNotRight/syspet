@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="live">
+
+<!-- Miro in his kitchen. Anything with class "only" is shown just for the poses
+     named in its class list: see showPose() in app.js. -->
+<div class="scene">
+<svg id="miro" viewBox="0 -60 640 840" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Miro, a long-haired black and white cat">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/>
+    </linearGradient>
+    <linearGradient id="ruff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#f8e8c4"/><stop offset="1" stop-color="#fdf6e6"/>
+    </linearGradient>
+    <radialGradient id="iris"><stop offset=".2" stop-color="#d3c873"/><stop offset="1" stop-color="#8b8c45"/></radialGradient>
+    <pattern id="tiles" width="200" height="230" patternUnits="userSpaceOnUse" x="20" y="60">
+      <rect width="200" height="230" fill="#ecdcb4"/><path d="M0 0H200M0 0V230" stroke="#c9b184" stroke-width="5"/>
+    </pattern>
+    <pattern id="ribs" width="22" height="100" patternUnits="userSpaceOnUse">
+      <rect width="22" height="100" fill="#96602a"/><rect width="6" height="100" fill="#6f421a"/>
+    </pattern>
+    <clipPath id="head-shape"><path d="M320 150C384 145 438 180 450 240C460 300 420 352 320 356C220 352 180 300 190 240C202 180 256 145 320 150Z"/></clipPath>
+    <!-- Noise pushes the edges around, which turns smooth shapes into fur. -->
+    <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <!-- The kitchen -->
+  <rect x="-600" y="-500" width="1840" height="1500" fill="url(#tiles)"/>
+  <rect x="62" y="22" width="516" height="306" fill="url(#sky)"/>
+  <circle class="sun" cx="500" cy="92" r="30"/>
+  <g class="stars" fill="#fff"><circle cx="110" cy="70" r="2"/><circle cx="170" cy="120" r="1.6"/><circle cx="120" cy="210" r="2"/><circle cx="430" cy="60" r="1.6"/><circle cx="548" cy="170" r="2"/><circle cx="300" cy="62" r="1.6"/></g>
+  <path d="M62 22H578V328H62ZM320 22V328" fill="none" stroke="#7a3129" stroke-width="20"/>
+  <rect x="34" y="322" width="572" height="26" rx="3" fill="#8d3b31"/><rect x="34" y="344" width="572" height="7" fill="#5f241e"/>
+  <g class="plant" transform="translate(-34 0)"><path d="M548 322C544 280 556 262 570 244M548 322C540 290 528 280 516 272M550 322C560 296 574 292 590 290" fill="none" stroke="#4c7a35" stroke-width="4"/>
+    <path d="M570 246C546 232 552 202 578 196C592 218 590 238 570 246ZM518 274C496 276 488 254 498 238C518 244 526 258 518 274ZM588 291C592 268 612 264 628 272C622 292 606 298 588 291Z" fill="#679a45"/>
+    <path d="M522 300H576L570 324H528Z" fill="#5fb0a6"/></g>
+  <rect x="130" y="668" width="380" height="120" rx="8" fill="url(#ribs)"/><rect x="122" y="654" width="396" height="24" rx="7" fill="#a56d33"/>
+  <ellipse cx="320" cy="662" rx="180" ry="12" fill="#3b2210" opacity=".35" filter="url(#soft)"/>
+
+  <g id="cat">
+    <!-- Body: black back, cream ruff, white legs -->
+    <g class="breathes">
+      <path filter="url(#fur)" d="M236 322C176 400 152 540 176 656H478C512 560 490 410 404 322Z" fill="#231c1b"/>
+      <path filter="url(#fur)" d="M452 450C486 500 486 590 462 650L420 650C446 590 452 520 430 460Z" fill="#8d7c69" opacity=".55"/>
+      <path filter="url(#fur)" d="M240 490L246 650H394L400 490Z" fill="#fdf6e6"/>
+      <path d="M320 540V654" stroke="#cfb583" stroke-width="5" stroke-linecap="round"/>
+      <path filter="url(#fur)" d="M202 300C178 372 196 452 236 506C262 548 292 566 320 584C348 566 380 548 404 506C444 452 462 372 438 300Z" fill="url(#ruff)"/>
+      <g fill="none" stroke="#d9bd86" stroke-width="3" stroke-linecap="round" opacity=".85">
+        <path d="M236 380q8 30 24 46M262 400q6 34 22 54M300 396q0 36 12 60M344 396q0 36-12 60M380 400q-6 34-22 54M406 380q-8 30-24 46M286 474q10 30 26 46M356 474q-10 30-26 46M250 452q10 26 24 38M390 452q-10 26-24 38M320 480q-2 26 0 44"/></g>
+      <g filter="url(#fur)" fill="#fffaf0"><ellipse cx="278" cy="654" rx="46" ry="23"/><ellipse cx="362" cy="654" rx="46" ry="23"/></g>
+      <path d="M262 652v15M280 654v15M346 654v15M364 654v15" stroke="#cfb583" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- The tail: his habit is to puff it up when the network is busy -->
+    <g id="tail"><g class="sways">
+      <path filter="url(#fur)" d="M462 566C540 536 616 574 606 640C596 708 486 720 414 692C384 678 392 640 430 632C474 626 440 590 462 566Z" fill="#2b2120"/>
+      <path filter="url(#fur)" d="M436 662C490 684 560 676 584 630M470 644C510 652 548 640 566 604M480 690C530 696 570 684 590 662M492 596C520 586 548 590 562 602" fill="none" stroke="#5b4841" stroke-width="5" stroke-linecap="round"/>
+    </g></g>
+
+    <g id="head">
+      <g class="ear ear-left"><path filter="url(#fur)" d="M204 226L196 92Q202 78 216 88L304 162Z" fill="#231c1b"/><path d="M220 190L212 116L270 164Z" fill="#ee9a75"/><path d="M226 186q4-28 -4-48M240 178q0-18 -8-30" stroke="#fff6e6" stroke-width="3" fill="none"/></g>
+      <g class="ear ear-right"><path filter="url(#fur)" d="M436 226L444 92Q438 78 424 88L336 162Z" fill="#231c1b"/><path d="M420 190L428 116L370 164Z" fill="#ee9a75"/><path d="M414 186q-4-28 4-48M400 178q0-18 8-30" stroke="#fff6e6" stroke-width="3" fill="none"/></g>
+
+      <!-- White face with the black markings cut to its shape -->
+      <g filter="url(#fur)"><g clip-path="url(#head-shape)">
+        <rect x="170" y="130" width="300" height="240" fill="#fffaf0"/>
+        <path d="M160 130H304C300 166 268 178 250 198C232 220 226 250 214 292L160 300Z" fill="#231c1b"/>
+        <path d="M344 130C356 168 350 196 342 222C338 250 366 274 396 294C420 310 440 316 470 320V130Z" fill="#231c1b"/>
+        <ellipse cx="320" cy="366" rx="120" ry="30" fill="#e9d3a2" opacity=".7"/>
+      </g></g>
+      <path d="M318 168q-4 18 2 34M328 172q2 14 0 24" stroke="#b9aa98" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+      <g class="only feverish" fill="#e2503c" opacity=".35" filter="url(#soft)"><ellipse cx="240" cy="290" rx="32" ry="20"/><ellipse cx="404" cy="290" rx="32" ry="20"/></g>
+
+      <!-- Eyes: the left sits on white fur, the right on the black patch -->
+      <g class="only happy">
+        <g><path d="M236 246Q262 206 294 248Q264 272 236 246Z" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><path d="M348 248Q380 206 406 246Q378 272 348 248Z" fill="url(#iris)" stroke="#100b0a" stroke-width="5"/>
+        <ellipse cx="266" cy="243" rx="7" ry="14" fill="#17110f"/><ellipse cx="378" cy="243" rx="7" ry="14" fill="#17110f"/><circle cx="271" cy="238" r="3" fill="#fff"/><circle cx="383" cy="238" r="3" fill="#fff"/></g>
+      </g>
+      <g class="only tired">
+        <path d="M238 250Q266 246 294 252Q266 268 238 250Z" fill="url(#iris)"/><path d="M348 252Q376 246 404 250Q376 268 348 252Z" fill="url(#iris)"/>
+        <path d="M234 249Q266 243 298 252" stroke="#33261f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M344 252Q376 243 408 249" stroke="#a08c7c" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M248 268q18 8 36 2" stroke="#c7ab8a" stroke-width="3" fill="none"/>
+      </g>
+      <g class="only hungry scared">
+        <ellipse cx="266" cy="242" rx="28" ry="26" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><ellipse cx="376" cy="242" rx="28" ry="26" fill="url(#iris)" stroke="#0d0908" stroke-width="5"/>
+      </g>
+      <g class="only hungry"><circle cx="266" cy="245" r="18" fill="#17110f"/><circle cx="376" cy="245" r="18" fill="#17110f"/><g fill="#fff"><circle cx="273" cy="237" r="6"/><circle cx="383" cy="237" r="6"/><circle cx="260" cy="252" r="3"/><circle cx="370" cy="252" r="3"/></g></g>
+      <g class="only scared"><ellipse cx="266" cy="242" rx="4" ry="10" fill="#17110f"/><ellipse cx="376" cy="242" rx="4" ry="10" fill="#17110f"/></g>
+      <g class="only feverish" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M244 226L286 244L244 260" stroke="#33261f"/><path d="M398 226L356 244L398 260" stroke="#c9b7a5"/></g>
+      <g class="only worried">
+        <ellipse cx="266" cy="246" rx="27" ry="19" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><ellipse cx="376" cy="246" rx="27" ry="19" fill="url(#iris)" stroke="#0d0908" stroke-width="5"/>
+        <ellipse cx="279" cy="242" rx="7" ry="12" fill="#17110f"/><ellipse cx="389" cy="242" rx="7" ry="12" fill="#17110f"/>
+        <path d="M238 222L288 206" stroke="#8c7a68" stroke-width="5" stroke-linecap="round"/><path d="M404 222L356 206" stroke="#8c7a68" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="only sleeping" fill="none" stroke-width="6" stroke-linecap="round"><path d="M238 244Q266 264 294 246" stroke="#33261f"/><path d="M348 246Q376 264 404 244" stroke="#c9b7a5"/></g>
+
+      <!-- Nose and mouth -->
+      <path d="M303 276Q320 268 337 276Q334 290 320 297Q306 290 303 276Z" fill="#e4838a"/><path d="M308 277q12-5 24 0" stroke="#f6b9b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#6b4a42" stroke-width="4" stroke-linecap="round">
+        <path class="only happy sleeping" d="M320 297V306Q306 322 288 311M320 306Q334 322 354 308"/>
+        <path class="only tired" d="M320 297V308M298 314Q320 304 342 314"/>
+        <path class="only worried" d="M320 297V307M296 314q8-8 16 0t16 0t16 0"/>
+        <path class="only feverish" d="M320 297V306Q308 316 296 310M320 306Q332 316 344 310"/>
+      </g>
+      <path class="only feverish" d="M312 312Q320 308 328 312V326Q320 336 312 326Z" fill="#e8747c"/>
+      <g class="only hungry"><path d="M296 306Q320 300 344 306Q340 338 320 340Q300 338 296 306Z" fill="#7b2f33"/><path d="M306 326Q320 316 334 326Q328 340 320 340Q312 340 306 326Z" fill="#ee8d93"/></g>
+      <ellipse class="only scared" cx="320" cy="316" rx="11" ry="14" fill="#7b2f33"/>
+
+      <g class="whiskers" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <path d="M276 298Q200 282 128 296M276 306Q200 306 124 334M280 314Q214 334 156 372"/><path d="M364 298Q440 282 512 296M364 306Q440 306 516 334M360 314Q426 334 484 372"/>
+        <path d="M250 212Q226 160 190 138M394 212Q424 160 470 140M400 216Q440 176 500 172"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Props -->
+  <g class="only hungry" transform="translate(89 80) scale(.8)"><path d="M36 690H172L156 744H52Z" fill="#5fb0a6"/><ellipse cx="104" cy="690" rx="68" ry="15" fill="#86ccc3"/><ellipse cx="104" cy="692" rx="54" ry="9" fill="#3c7f77"/></g>
+  <g class="only feverish" transform="rotate(24 360 330)"><rect x="336" y="312" width="112" height="13" rx="6.5" fill="#fff" stroke="#9a8d80" stroke-width="2.5"/><rect x="346" y="316" width="84" height="5" rx="2.5" fill="#d23327"/></g>
+  <g class="only sleeping tired zzz" fill="#fff" stroke="#4a3a35" stroke-width="7" paint-order="stroke" font-family="Georgia, serif" font-weight="700"><text x="470" y="200" font-size="40">z</text><text x="502" y="158" font-size="54">z</text></g>
+  <text class="only scared mark" x="500" y="190">!</text>
+  <text class="only worried mark" x="492" y="190">?</text>
+</svg>
+</div>
+
+<main>
+  <header>
+    <p class="brand">SysPet</p>
+    <nav><a href="report.html">Last hour</a><button id="sound" type="button" aria-pressed="false">Sound off</button></nav>
+  </header>
+
+  <section class="speech" aria-live="polite">
+    <p class="mood"><span id="face">=(^.^#)=</span> <span id="mood">waking up</span></p>
+    <p id="says">Give me a moment.</p>
+    <p id="why">Waiting for the first measurement.</p>
+  </section>
+
+  <section>
+    <h2>What he feels <span id="updated"></span></h2>
+    <div id="meters"></div>
+  </section>
+
+  <section>
+    <h2>What he expects in <span id="ahead">30</span> minutes</h2>
+    <table id="predictions"></table>
+    <p id="memory"></p>
+  </section>
+
+  <section>
+    <h2>Last 5 alerts</h2>
+    <ol id="alerts"></ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="moods.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
