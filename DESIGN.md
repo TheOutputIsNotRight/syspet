@@ -47,10 +47,11 @@ Replace them after the stress diary and write the measurement next to each one.
 - **How he talks:** short, dry and slightly snobbish. He is never at fault.
 - **Habit:** he shouts "Post!" when the network is busy.
 
-- **Roy:** a big, friendly black dog who guards the porch. He stands for the guard
-  dog part: when it finds something, he is on alert and a storm starts.
-- **Their house:** each room is one part of the computer. The stove is the CPU, the
-  bookshelf is the memory, the biscuit jar is the disk, the post is the network.
+- **Roy:** a big, friendly black dog who stands for the guard dog part. When it finds
+  something, his frame glows red.
+- **The look:** real photos of Miro and Roy next to a panel of brass instruments. The
+  panel is painted like the window frame behind Miro. His eyes are retouched for each
+  mood, and the light in the photo changes with it.
 
 ## D. Extra metric
 
