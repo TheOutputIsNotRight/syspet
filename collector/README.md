@@ -39,9 +39,11 @@ Measures the computer every `INTERVAL` seconds and writes one line to `history.c
 ## Live changes to practise
 
 - **Log interval:** change `INTERVAL` in `config/miro.conf`. No restart needed.
-- **Alert on a new metric**, for example logged-in users:
-  1. `senses.sh`: `read_users() { users=$(ps -eo tty=,user= | grep -v '^?' | sort -u | wc -l); }`
-  2. `collector.sh`: call `read_users`, then add one `check users ...` line.
+- **Alert on a new metric**, for example the number of processes:
+  1. `senses.sh`: `read_procs() { procs=$(ps -e --no-headers | wc -l); }`
+  2. `collector.sh`: call `read_procs` with the others, then add
+     `check procs "$procs" "$PROCS_MAX" tired "$procs processes (limit $PROCS_MAX)"`
+     and put `PROCS_MAX=300` in `config/miro.conf`.
   3. Run `docker compose up -d --build collector`.
 
   To log it as well, add it to `HEADER` and `line`. The page finds columns by
