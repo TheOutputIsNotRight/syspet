@@ -11,7 +11,7 @@ const MOODS = [
   {
     name: "scared", pose: "scared", color: "#6b3fa0", sound: [900, 1300],
     face: "=(O.O#)=!",
-    says: "Someone is touching my computer. I am behind the armchair.",
+    says: "Someone is touching my computer. Roy, do something.",
     when: s => minutesSince(lastAlert(s, "guard"), s) < s.config.SCARED_MIN,
     why: s => lastAlert(s, "guard").message,
   },
