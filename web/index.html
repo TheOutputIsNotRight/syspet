@@ -8,162 +8,123 @@
 </head>
 <body class="live">
 
-<!-- Miro in his kitchen. Anything with class "only" is shown just for the poses
-     named in its class list: see showPose() in app.js. -->
-<div class="scene">
-<svg id="miro" viewBox="0 -60 640 840" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Miro, a long-haired black and white cat">
+<!-- The house. Every position is a pixel of the original painting (2576 x 1449),
+     in the SVG and in the --x, --y, --w numbers of the HTML pieces.
+     Anything with class "only" is shown just for the poses in its class list. -->
+<div id="street">
+<div id="house">
+<svg viewBox="0 0 2576 1449" role="img" aria-label="Miro the cat and Roy the dog in a house whose rooms show the state of the computer">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bottom"/>
-    </linearGradient>
-    <linearGradient id="ruff" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#f8e8c4"/><stop offset="1" stop-color="#fdf6e6"/>
-    </linearGradient>
-    <radialGradient id="iris"><stop offset=".2" stop-color="#d3c873"/><stop offset="1" stop-color="#8b8c45"/></radialGradient>
-    <pattern id="tiles" width="200" height="230" patternUnits="userSpaceOnUse" x="20" y="60">
-      <rect width="200" height="230" fill="#ecdcb4"/><path d="M0 0H200M0 0V230" stroke="#c9b184" stroke-width="5"/>
-    </pattern>
-    <pattern id="ribs" width="22" height="100" patternUnits="userSpaceOnUse">
-      <rect width="22" height="100" fill="#96602a"/><rect width="6" height="100" fill="#6f421a"/>
-    </pattern>
-    <clipPath id="head-shape"><path d="M320 150C384 145 438 180 450 240C460 300 420 352 320 356C220 352 180 300 190 240C202 180 256 145 320 150Z"/></clipPath>
-    <!-- Noise pushes the edges around, which turns smooth shapes into fur. -->
-    <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="book-clip">
+      <rect class="shelf" x="1628" y="806" height="68"/><rect class="shelf" x="1628" y="740" height="66"/>
+      <rect class="shelf" x="1628" y="675" height="65"/><rect class="shelf" x="1628" y="612" height="63"/>
+    </clipPath>
+    <!-- A bumpy edge, so the top of the biscuits does not look cut with a knife -->
+    <clipPath id="biscuit-clip"><path id="biscuit-level" d="M440 12Q452-6 466 8Q482-10 500 6Q514-8 530 8Q548-10 562 6Q578-8 594 8L606 12V260H440Z"/></clipPath>
+    <path id="tube-1" d="M886 950V1010Q890 1062 940 1066Q1002 1070 1003 1130V1250"/>
+    <path id="tube-2" d="M963 950V1010Q968 1062 1020 1080Q1092 1098 1093 1150Q1096 1204 1130 1214Q1174 1226 1173 1290"/>
+    <g id="envelope"><rect x="-16" y="-11" width="32" height="22" rx="2" fill="#f7dfa5" stroke="#4a3328" stroke-width="2.5"/><path d="M-16-10L0 3L16-10" fill="none" stroke="#4a3328" stroke-width="2.5"/></g>
   </defs>
 
-  <!-- The kitchen -->
-  <rect x="-600" y="-500" width="1840" height="1500" fill="url(#tiles)"/>
-  <rect x="62" y="22" width="516" height="306" fill="url(#sky)"/>
-  <circle class="sun" cx="500" cy="92" r="30"/>
-  <g class="stars" fill="#fff"><circle cx="110" cy="70" r="2"/><circle cx="170" cy="120" r="1.6"/><circle cx="120" cy="210" r="2"/><circle cx="430" cy="60" r="1.6"/><circle cx="548" cy="170" r="2"/><circle cx="300" cy="62" r="1.6"/></g>
-  <path d="M62 22H578V328H62ZM320 22V328" fill="none" stroke="#7a3129" stroke-width="20"/>
-  <rect x="34" y="322" width="572" height="26" rx="3" fill="#8d3b31"/><rect x="34" y="344" width="572" height="7" fill="#5f241e"/>
-  <g class="plant" transform="translate(-34 0)"><path d="M548 322C544 280 556 262 570 244M548 322C540 290 528 280 516 272M550 322C560 296 574 292 590 290" fill="none" stroke="#4c7a35" stroke-width="4"/>
-    <path d="M570 246C546 232 552 202 578 196C592 218 590 238 570 246ZM518 274C496 276 488 254 498 238C518 244 526 258 518 274ZM588 291C592 268 612 264 628 272C622 292 606 298 588 291Z" fill="#679a45"/>
-    <path d="M522 300H576L570 324H528Z" fill="#5fb0a6"/></g>
-  <rect x="130" y="668" width="380" height="120" rx="8" fill="url(#ribs)"/><rect x="122" y="654" width="396" height="24" rx="7" fill="#a56d33"/>
-  <ellipse cx="320" cy="662" rx="180" ry="12" fill="#3b2210" opacity=".35" filter="url(#soft)"/>
+  <!-- Outside. Roy and the porch are part of these two paintings. -->
+  <image class="outside" href="art/house-dusk.jpg" width="2576" height="1449"/>
+  <image class="outside only scared" href="art/house-storm.jpg" width="2576" height="1449"/>
 
-  <g id="cat">
-    <!-- Body: black back, cream ruff, white legs -->
-    <g class="breathes">
-      <path filter="url(#fur)" d="M236 322C176 400 152 540 176 656H478C512 560 490 410 404 322Z" fill="#231c1b"/>
-      <path filter="url(#fur)" d="M452 450C486 500 486 590 462 650L420 650C446 590 452 520 430 460Z" fill="#8d7c69" opacity=".55"/>
-      <path filter="url(#fur)" d="M240 490L246 650H394L400 490Z" fill="#fdf6e6"/>
-      <path d="M320 540V654" stroke="#cfb583" stroke-width="5" stroke-linecap="round"/>
-      <path filter="url(#fur)" d="M202 300C178 372 196 452 236 506C262 548 292 566 320 584C348 566 380 548 404 506C444 452 462 372 438 300Z" fill="url(#ruff)"/>
-      <g fill="none" stroke="#d9bd86" stroke-width="3" stroke-linecap="round" opacity=".85">
-        <path d="M236 380q8 30 24 46M262 400q6 34 22 54M300 396q0 36 12 60M344 396q0 36-12 60M380 400q-6 34-22 54M406 380q-8 30-24 46M286 474q10 30 26 46M356 474q-10 30-26 46M250 452q10 26 24 38M390 452q-10 26-24 38M320 480q-2 26 0 44"/></g>
-      <g filter="url(#fur)" fill="#fffaf0"><ellipse cx="278" cy="654" rx="46" ry="23"/><ellipse cx="362" cy="654" rx="46" ry="23"/></g>
-      <path d="M262 652v15M280 654v15M346 654v15M364 654v15" stroke="#cfb583" stroke-width="3.5" stroke-linecap="round"/>
-    </g>
+  <!-- Attic: the last hour of CPU as stars, then the prediction as dots -->
+  <path id="past" fill="none" stroke="#ffe9a8" stroke-width="3"/>
+  <path id="future" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g id="stars" fill="#fff3c4"></g>
 
-    <!-- The tail: his habit is to puff it up when the network is busy -->
-    <g id="tail"><g class="sways">
-      <path filter="url(#fur)" d="M462 566C540 536 616 574 606 640C596 708 486 720 414 692C384 678 392 640 430 632C474 626 440 590 462 566Z" fill="#2b2120"/>
-      <path filter="url(#fur)" d="M436 662C490 684 560 676 584 630M470 644C510 652 548 640 566 604M480 690C530 696 570 684 590 662M492 596C520 586 548 590 562 602" fill="none" stroke="#5b4841" stroke-width="5" stroke-linecap="round"/>
-    </g></g>
+  <!-- Kitchen: the stove is the CPU -->
+  <image href="art/kitchen-calm.jpg" x="190" y="543" width="462" height="393"/>
+  <image id="fire" href="art/kitchen-hot.jpg" x="190" y="543" width="462" height="393"/>
+  <g id="needle"><path d="M395 669L434 673L395 677Z" fill="#c9382f" stroke="#3b2a24" stroke-width="2" stroke-linejoin="round"/></g>
+  <circle cx="401" cy="673" r="6" fill="#8b8580" stroke="#3b2a24" stroke-width="2"/>
+  <text id="dial" x="401" y="706" text-anchor="middle" font-size="25"></text>
+  <rect id="mercury" x="551" width="8" fill="#d8392f"/>
+  <text id="temp" x="620" text-anchor="middle" font-size="23"></text>
 
-    <g id="head">
-      <g class="ear ear-left"><path filter="url(#fur)" d="M204 226L196 92Q202 78 216 88L304 162Z" fill="#231c1b"/><path d="M220 190L212 116L270 164Z" fill="#ee9a75"/><path d="M226 186q4-28 -4-48M240 178q0-18 -8-30" stroke="#fff6e6" stroke-width="3" fill="none"/></g>
-      <g class="ear ear-right"><path filter="url(#fur)" d="M436 226L444 92Q438 78 424 88L336 162Z" fill="#231c1b"/><path d="M420 190L428 116L370 164Z" fill="#ee9a75"/><path d="M414 186q-4-28 4-48M400 178q0-18 8-30" stroke="#fff6e6" stroke-width="3" fill="none"/></g>
+  <!-- Living room: Miro -->
+  <image class="only happy hungry feverish worried sleeping" href="art/living-happy.jpg" x="677" y="543" width="757" height="393"/>
+  <image class="only tired" href="art/living-tired.jpg" x="677" y="543" width="757" height="393"/>
+  <image class="only scared" href="art/living-scared.jpg" x="677" y="543" width="757" height="393"/>
 
-      <!-- White face with the black markings cut to its shape -->
-      <g filter="url(#fur)"><g clip-path="url(#head-shape)">
-        <rect x="170" y="130" width="300" height="240" fill="#fffaf0"/>
-        <path d="M160 130H304C300 166 268 178 250 198C232 220 226 250 214 292L160 300Z" fill="#231c1b"/>
-        <path d="M344 130C356 168 350 196 342 222C338 250 366 274 396 294C420 310 440 316 470 320V130Z" fill="#231c1b"/>
-        <ellipse cx="320" cy="366" rx="120" ry="30" fill="#e9d3a2" opacity=".7"/>
-      </g></g>
-      <path d="M318 168q-4 18 2 34M328 172q2 14 0 24" stroke="#b9aa98" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
-      <g class="only feverish" fill="#e2503c" opacity=".35" filter="url(#soft)"><ellipse cx="240" cy="290" rx="32" ry="20"/><ellipse cx="404" cy="290" rx="32" ry="20"/></g>
+  <!-- Four moods redraw his eyes over the painting -->
+  <g class="only hungry feverish worried sleeping" fill="#383332"><ellipse cx="1148" cy="672" rx="13" ry="9"/><ellipse cx="1185" cy="672" rx="13" ry="9"/></g>
+  <g class="only happy blink" fill="#383332" stroke="#e8dccb" stroke-width="2"><ellipse cx="1148" cy="672" rx="11" ry="8" stroke="none"/><ellipse cx="1185" cy="672" rx="11" ry="8" stroke="none"/><path d="M1140 673q8 5 17 0M1177 673q8 5 17 0" fill="none"/></g>
+  <g class="only sleeping" fill="none" stroke="#f1e6d6" stroke-width="3" stroke-linecap="round"><path d="M1138 671q10 8 20 1M1175 672q10 7 20-1"/></g>
+  <g class="only sleeping zzz" fill="#fff6dd" stroke="#4a2a24" stroke-width="6" paint-order="stroke"><text x="1096" y="640" font-size="36">z</text><text x="1066" y="610" font-size="50">Z</text></g>
+  <g class="only hungry"><g fill="#a6cf38" stroke="#1d1817" stroke-width="2"><circle cx="1148" cy="671" r="11"/><circle cx="1185" cy="671" r="11"/></g><g fill="#1d1817"><circle cx="1148" cy="672" r="7.5"/><circle cx="1185" cy="672" r="7.5"/></g><g fill="#fff"><circle cx="1151" cy="668" r="2.6"/><circle cx="1188" cy="668" r="2.6"/></g>
+    <path d="M1157 694Q1166 690 1175 694Q1174 707 1166 707Q1158 707 1157 694Z" fill="#8a3238" stroke="#2b1c1a" stroke-width="2"/>
+    <path d="M930 868H1026L1012 908H944Z" fill="#3a9c93" stroke="#2b2320" stroke-width="4" stroke-linejoin="round"/><ellipse cx="978" cy="868" rx="48" ry="10" fill="#236a64" stroke="#2b2320" stroke-width="4"/></g>
+  <g class="only feverish"><path d="M1140 665L1156 672L1140 679M1193 665L1177 672L1193 679" fill="none" stroke="#f1e6d6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#e8452f" opacity=".5"><ellipse cx="1138" cy="692" rx="11" ry="6"/><ellipse cx="1195" cy="692" rx="11" ry="6"/></g>
+    <g transform="rotate(24 1172 694)"><rect x="1172" y="691" width="46" height="7" rx="3.5" fill="#fff" stroke="#2b2320" stroke-width="2"/><path d="M1178 694.500H1206" stroke="#d8392f" stroke-width="2.500"/></g>
+    <path d="M1226 640q9 13 0 18q-9-5 0-18ZM1106 634q9 13 0 18q-9-5 0-18Z" fill="#8fd3ea" stroke="#2b2320" stroke-width="2"/></g>
+  <g class="only worried"><g fill="#b9d84a" stroke="#1d1817" stroke-width="2"><ellipse cx="1148" cy="673" rx="11" ry="8"/><ellipse cx="1185" cy="673" rx="11" ry="8"/></g><circle cx="1153" cy="670" r="4" fill="#1d1817"/><circle cx="1190" cy="670" r="4" fill="#1d1817"/>
+    <path d="M1136 662L1157 654M1197 662L1176 654" stroke="#f1e6d6" stroke-width="3" stroke-linecap="round"/><path d="M1151 689H1182V699H1151Z" fill="#f3e7d4"/><path d="M1154 696q4-5 8 0t8 0t8 0" fill="none" stroke="#2b1c1a" stroke-width="2.500" stroke-linecap="round"/></g>
 
-      <!-- Eyes: the left sits on white fur, the right on the black patch -->
-      <g class="only happy">
-        <g><path d="M236 246Q262 206 294 248Q264 272 236 246Z" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><path d="M348 248Q380 206 406 246Q378 272 348 248Z" fill="url(#iris)" stroke="#100b0a" stroke-width="5"/>
-        <ellipse cx="266" cy="243" rx="7" ry="14" fill="#17110f"/><ellipse cx="378" cy="243" rx="7" ry="14" fill="#17110f"/><circle cx="271" cy="238" r="3" fill="#fff"/><circle cx="383" cy="238" r="3" fill="#fff"/></g>
-      </g>
-      <g class="only tired">
-        <path d="M238 250Q266 246 294 252Q266 268 238 250Z" fill="url(#iris)"/><path d="M348 252Q376 246 404 250Q376 268 348 252Z" fill="url(#iris)"/>
-        <path d="M234 249Q266 243 298 252" stroke="#33261f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M344 252Q376 243 408 249" stroke="#a08c7c" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M248 268q18 8 36 2" stroke="#c7ab8a" stroke-width="3" fill="none"/>
-      </g>
-      <g class="only hungry scared">
-        <ellipse cx="266" cy="242" rx="28" ry="26" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><ellipse cx="376" cy="242" rx="28" ry="26" fill="url(#iris)" stroke="#0d0908" stroke-width="5"/>
-      </g>
-      <g class="only hungry"><circle cx="266" cy="245" r="18" fill="#17110f"/><circle cx="376" cy="245" r="18" fill="#17110f"/><g fill="#fff"><circle cx="273" cy="237" r="6"/><circle cx="383" cy="237" r="6"/><circle cx="260" cy="252" r="3"/><circle cx="370" cy="252" r="3"/></g></g>
-      <g class="only scared"><ellipse cx="266" cy="242" rx="4" ry="10" fill="#17110f"/><ellipse cx="376" cy="242" rx="4" ry="10" fill="#17110f"/></g>
-      <g class="only feverish" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M244 226L286 244L244 260" stroke="#33261f"/><path d="M398 226L356 244L398 260" stroke="#c9b7a5"/></g>
-      <g class="only worried">
-        <ellipse cx="266" cy="246" rx="27" ry="19" fill="url(#iris)" stroke="#33261f" stroke-width="5"/><ellipse cx="376" cy="246" rx="27" ry="19" fill="url(#iris)" stroke="#0d0908" stroke-width="5"/>
-        <ellipse cx="279" cy="242" rx="7" ry="12" fill="#17110f"/><ellipse cx="389" cy="242" rx="7" ry="12" fill="#17110f"/>
-        <path d="M238 222L288 206" stroke="#8c7a68" stroke-width="5" stroke-linecap="round"/><path d="M404 222L356 206" stroke="#8c7a68" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <g class="only sleeping" fill="none" stroke-width="6" stroke-linecap="round"><path d="M238 244Q266 264 294 246" stroke="#33261f"/><path d="M348 246Q376 264 404 244" stroke="#c9b7a5"/></g>
+  <!-- Library: memory fills the shelves with books -->
+  <image href="art/library.jpg" x="1460" y="543" width="451" height="393"/>
+  <image href="art/books.jpg" x="1628" y="612" width="158" height="262" clip-path="url(#book-clip)"/>
 
-      <!-- Nose and mouth -->
-      <path d="M303 276Q320 268 337 276Q334 290 320 297Q306 290 303 276Z" fill="#e4838a"/><path d="M308 277q12-5 24 0" stroke="#f6b9b8" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <g fill="none" stroke="#6b4a42" stroke-width="4" stroke-linecap="round">
-        <path class="only happy sleeping" d="M320 297V306Q306 322 288 311M320 306Q334 322 354 308"/>
-        <path class="only tired" d="M320 297V308M298 314Q320 304 342 314"/>
-        <path class="only worried" d="M320 297V307M296 314q8-8 16 0t16 0t16 0"/>
-        <path class="only feverish" d="M320 297V306Q308 316 296 310M320 306Q332 316 344 310"/>
-      </g>
-      <path class="only feverish" d="M312 312Q320 308 328 312V326Q320 336 312 326Z" fill="#e8747c"/>
-      <g class="only hungry"><path d="M296 306Q320 300 344 306Q340 338 320 340Q300 338 296 306Z" fill="#7b2f33"/><path d="M306 326Q320 316 334 326Q328 340 320 340Q312 340 306 326Z" fill="#ee8d93"/></g>
-      <ellipse class="only scared" cx="320" cy="316" rx="11" ry="14" fill="#7b2f33"/>
+  <!-- Pantry: the disk fills the jar with biscuits -->
+  <image href="art/pantry-calm.jpg" x="190" y="965" width="552" height="385"/>
+  <g clip-path="url(#biscuit-clip)"><image href="art/biscuits.webp" x="445" y="1095" width="157" height="230"/></g>
+  <path id="jar-limit" d="M446 0Q523 14 600 0" fill="none" stroke="#c9382f" stroke-width="4"/>
+  <image id="overflow" href="art/pantry-full.jpg" x="190" y="965" width="552" height="385"/>
 
-      <g class="whiskers" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
-        <path d="M276 298Q200 282 128 296M276 306Q200 306 124 334M280 314Q214 334 156 372"/><path d="M364 298Q440 282 512 296M364 306Q440 306 516 334M360 314Q426 334 484 372"/>
-        <path d="M250 212Q226 160 190 138M394 212Q424 160 470 140M400 216Q440 176 500 172"/>
-      </g>
-    </g>
-  </g>
+  <!-- Hallway: the network is the post, zombies are fleas -->
+  <image href="art/hall.jpg" x="768" y="965" width="600" height="385"/>
+  <svg x="768" y="965" width="600" height="385" viewBox="768 965 600 385"><g id="post"></g></svg>
+  <rect x="877" y="1162" width="51" height="53" rx="6" fill="#f6eedd"/>
+  <text x="902" y="1184" text-anchor="middle" font-size="21">Fleas</text><text id="fleas" x="902" y="1208" text-anchor="middle" font-size="25"></text>
 
-  <!-- Props -->
-  <g class="only hungry" transform="translate(89 80) scale(.8)"><path d="M36 690H172L156 744H52Z" fill="#5fb0a6"/><ellipse cx="104" cy="690" rx="68" ry="15" fill="#86ccc3"/><ellipse cx="104" cy="692" rx="54" ry="9" fill="#3c7f77"/></g>
-  <g class="only feverish" transform="rotate(24 360 330)"><rect x="336" y="312" width="112" height="13" rx="6.5" fill="#fff" stroke="#9a8d80" stroke-width="2.5"/><rect x="346" y="316" width="84" height="5" rx="2.5" fill="#d23327"/></g>
-  <g class="only sleeping tired zzz" fill="#fff" stroke="#4a3a35" stroke-width="7" paint-order="stroke" font-family="Georgia, serif" font-weight="700"><text x="470" y="200" font-size="40">z</text><text x="502" y="158" font-size="54">z</text></g>
-  <text class="only scared mark" x="500" y="190">!</text>
-  <text class="only worried mark" x="492" y="190">?</text>
+  <g id="fireflies" fill="#ffe88a"><circle cx="85" cy="1195" r="6"/><circle cx="118" cy="940" r="5"/><circle cx="2100" cy="1200" r="6"/><circle cx="2330" cy="535" r="5"/><circle cx="2533" cy="1166" r="6"/><circle cx="2095" cy="570" r="4"/></g>
 </svg>
+
+<h1 class="sr">SysPet</h1>
+<button class="pill" id="sound" type="button" aria-pressed="false" style="--x:2030;--y:44;--w:248;--h:102">Sound off</button>
+<a class="pill" href="report.html" style="--x:2290;--y:44;--w:246;--h:102">Last hour</a>
+
+<div class="plate" id="next" style="--x:490;--y:396;--w:152;--h:88"></div>
+<div class="plate" id="cpu" style="--x:508;--y:828;--w:114;--h:78"></div>
+<div class="plate" id="mem" style="--x:1472;--y:661;--w:120;--h:82"></div>
+<div class="plate" id="disk" style="--x:615;--y:1064;--w:116;--h:82"></div>
+<div class="plate" id="net" style="--x:1148;--y:1072;--w:138;--h:80"></div>
+<div class="plate" id="guard" style="--x:1410;--y:1088;--w:132;--h:80"></div>
+
+<section id="bubble" aria-live="polite">
+  <p id="says">Give me a moment.</p>
+  <p id="why">Waiting for the first measurement.</p>
+  <p class="mood"><span id="face">=(u.u#)=</span> <span id="mood">waking up</span></p>
+</section>
+<p id="post-call" hidden>Post!</p>
+
+<section id="board" style="--x:2170;--y:797;--w:302;--h:481">
+  <h2>Last 5 alerts</h2>
+  <ol id="alerts"></ol>
+</section>
+<p id="updated" role="status"></p>
+</div>
 </div>
 
+<!-- The same facts as text, with the limits and the brain's reasons -->
 <main>
-  <header>
-    <p class="brand">SysPet</p>
-    <nav><a href="report.html">Last hour</a><button id="sound" type="button" aria-pressed="false">Sound off</button></nav>
-  </header>
-
-  <section class="speech" aria-live="polite">
-    <p class="mood"><span id="face">=(^.^#)=</span> <span id="mood">waking up</span></p>
-    <p id="says">Give me a moment.</p>
-    <p id="why">Waiting for the first measurement.</p>
-  </section>
-
   <section>
-    <h2>What he feels <span id="updated"></span></h2>
+    <h2>What Miro feels</h2>
     <div id="meters"></div>
   </section>
-
   <section>
     <h2>What he expects in <span id="ahead">30</span> minutes</h2>
     <table id="predictions"></table>
     <p id="memory"></p>
   </section>
-
-  <section>
-    <h2>Last 5 alerts</h2>
-    <ol id="alerts"></ol>
-  </section>
 </main>
 
 <script src="data.js"></script>
 <script src="moods.js"></script>
+<script src="house.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

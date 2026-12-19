@@ -25,14 +25,14 @@ function showPose(pose) {
   for (const part of document.querySelectorAll(".only")) {
     part.style.display = part.classList.contains(pose) ? "" : "none";
   }
-  $("miro").dataset.pose = pose;
+  $("house").dataset.pose = pose;
 }
 
 function showMood(mood, why) {
   $("face").textContent = mood.face;
   $("mood").textContent = mood.name;
   $("says").textContent = mood.says;
-  $("why").textContent = "Because: " + why;
+  $("why").textContent = why;
   document.body.style.setProperty("--mood", mood.color);
   document.title = `${mood.face} Miro is ${mood.name}`;
   showPose(mood.pose);
@@ -72,16 +72,17 @@ function showAlerts(s) {
   const lastFive = s.alerts.slice(-5).reverse();
   $("alerts").replaceChildren(...lastFive.map(a => {
     const item = element("li", "");
-    item.append(element("time", clock(a.epoch)), element("span", a.part, "part"), element("span", a.message));
+    item.title = a.message;                  // the whole text, if the note is too small
+    item.append(element("b", `${clock(a.epoch)} • ${a.part}`), element("span", a.message));
     return item;
   }));
   if (lastFive.length === 0) $("alerts").append(element("li", "Nothing yet. He is almost disappointed."));
 }
 
-// The window behind Miro follows the time of day.
+// The light outside follows the time of day.
 function showTimeOfDay() {
   const hour = new Date().getHours();
-  $("miro").dataset.time = hour < 6 || hour >= 19 ? "night" : hour < 8 || hour >= 17 ? "dusk" : "day";
+  $("house").dataset.time = hour < 6 || hour >= 20 ? "night" : hour >= 9 && hour < 16 ? "day" : "dusk";
 }
 
 // A meow is one note that slides into another while it fades out.
@@ -122,7 +123,7 @@ async function refresh() {
     if (preview) showMood(preview, "this is a preview, not a real mood");
     else showMood(pickMood(s), pickMood(s).why(s));
 
-    $("tail").classList.toggle("puffed", s.now.net > s.config.BUSY_NET || currentMood === "scared");
+    drawHouse(s, currentMood === "scared");
     showMeters(s);
     showPredictions(s);
     showAlerts(s);
@@ -134,5 +135,7 @@ async function refresh() {
 }
 
 showPose("sleeping");
+// On a small screen the street is wider than the window: start in front of Miro.
+$("street").scrollLeft = ($("house").offsetWidth - $("street").offsetWidth) / 2;
 refresh();
 setInterval(refresh, REFRESH_SECONDS * 1000);
