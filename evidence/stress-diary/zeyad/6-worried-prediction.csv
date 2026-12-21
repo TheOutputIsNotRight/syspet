@@ -1,0 +1,7 @@
+metric,normal,spread,before,recent,forecast,limit,trouble,reason
+CPU,28,29,12,43,100,70,1,went from 12% to 43% in 10 minutes
+Memory,7,15,11,3,3,80,0,steady around 3% (normal is 7%)
+Disk,5,19,11,1,1,85,0,steady around 1% (normal is 5%)
+1797850110,66,60,3,1,0,0,0,ok
+1797850115,66,61,3,1,0,0,0,ok
+1797850120,66,62,3,1,0,0,0,ok
