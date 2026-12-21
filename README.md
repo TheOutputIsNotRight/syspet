@@ -13,7 +13,20 @@ docker compose up --build
 
 Open <http://localhost:8080>. The hourly report is at <http://localhost:8080/report.html>.
 
-On WSL, run Docker Engine *inside* Ubuntu. Docker Desktop runs its containers in
+**For the discussion:** [DEMO.md](DEMO.md) has the demo order, the live changes
+and what to do if something goes wrong.
+
+### On WSL
+
+Install Docker once: `sudo apt install docker.io docker-compose-v2 rsyslog`.
+WSL does not start services by itself, so after each restart run:
+
+```bash
+sudo rsyslogd                                  # writes auth.log for the guard dog
+sudo sh -c 'dockerd > /var/log/dockerd.log 2>&1 &'
+```
+
+Use Docker *inside* Ubuntu, as above. Docker Desktop runs its containers in
 its own virtual machine, so Miro would not see Ubuntu's processes and ports.
 
 ## The team

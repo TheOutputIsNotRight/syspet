@@ -45,7 +45,12 @@ Replace them after the stress diary and write the measurement next to each one.
 
 - **Name:** Miro, a long-haired black and white cat with a patch over one eye.
 - **How he talks:** short, dry and slightly snobbish. He is never at fault.
-- **Habit:** his big black tail puffs up when the network is busy.
+- **Habit:** he shouts "Post!" when the network is busy.
+
+- **Roy:** a big, friendly black dog who guards the porch. He stands for the guard
+  dog part: when it finds something, he is on alert and a storm starts.
+- **Their house:** each room is one part of the computer. The stove is the CPU, the
+  bookshelf is the memory, the biscuit jar is the disk, the post is the network.
 
 ## D. Extra metric
 

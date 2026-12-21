@@ -1,0 +1,53 @@
+name: syspet
+
+# Every service starts from the safety rules in guard/hardening.yml.
+services:
+  collector:                        # the senses
+    extends: { file: guard/hardening.yml, service: safe }
+    build: collector
+    pid: host                       # see the computer's processes, not only our own
+    network_mode: host              # see the computer's network cards
+    environment:
+      DISK_PATH: /bowl
+    volumes:
+      - data:/data
+      - ./config:/config:ro
+      - ${MIRO_BOWL:-/var/tmp}:/bowl:ro    # the disk that fills Miro's food bowl
+
+  brain:
+    extends: { file: guard/hardening.yml, service: safe }
+    build: brain
+    depends_on: [collector]
+    network_mode: none              # it only reads files, so it gets no network
+    environment:
+      TZ: ${TZ:-Africa/Cairo}
+    volumes:
+      - data:/data
+      - ./config:/config:ro
+
+  web:                              # the face and the report
+    extends: { file: guard/hardening.yml, service: safe }
+    build: web
+    depends_on: [collector]
+    ports:
+      - "127.0.0.1:8080:8080"       # only this computer can open the page
+    tmpfs: [/tmp]                   # nginx needs a small place for its own files
+    volumes:
+      - data:/data:ro
+      - ./config:/config:ro
+
+  guard:                            # the guard dog
+    extends: { file: guard/hardening.yml, service: safe }
+    build: guard
+    depends_on: [web]               # start last, so our own port 8080 is not "new"
+    pid: host
+    network_mode: host
+    group_add: ["4"]                # group "adm" may read auth.log
+    volumes:
+      - data:/data
+      - ./config:/config:ro
+      - /etc:/host/etc:ro
+      - /var/log:/host/log:ro
+
+volumes:
+  data:                             # history.csv, alerts.log, prediction.csv...
