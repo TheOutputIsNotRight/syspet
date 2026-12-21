@@ -40,6 +40,8 @@ WSL has no `auth.log` until you run `sudo apt install rsyslog` and start it with
 - **What does it miss?** The CPU from `ps` is an average over the life of the
   process, so an old process that turns busy is noticed late. A port that opens
   and closes between two patrols is not seen at all.
+- **What else can it miss?** `reported` remembers process numbers. If a new unknown
+  process later gets the same number, it is not reported again.
 
 ## Live changes to practise
 
