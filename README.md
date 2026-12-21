@@ -13,6 +13,9 @@ docker compose up --build
 
 Open <http://localhost:8080>. The hourly report is at <http://localhost:8080/report.html>.
 
+**For the discussion:** [DEMO.md](DEMO.md) has the demo order, the live changes
+and what to do if something goes wrong.
+
 ### On WSL
 
 Install Docker once: `sudo apt install docker.io docker-compose-v2 rsyslog`.
