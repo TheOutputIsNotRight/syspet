@@ -1,0 +1,9 @@
+$ whoami; hostname; nproc; free -m; df -h /mnt/bowl
+root
+DESKTOP-R6U0D72
+12
+               total        used        free      shared  buff/cache   available
+Mem:           15958         450       14800           3         707       15311
+Swap:           4096           0        4096
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0      1.2G   24K  1.1G   1% /mnt/bowl

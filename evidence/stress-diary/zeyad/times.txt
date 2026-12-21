@@ -1,0 +1,16 @@
+1797848707 12:25:07 idle-start
+1797848827 12:27:07 idle-end
+1797848827 12:27:07 cpu-start for i in $(seq $(nproc)); do yes > /dev/null & done   (stopped after 120 s)
+1797848947 12:29:07 cpu-end
+1797849007 12:30:07 disk-start fallocate -l 1G /mnt/bowl/big.tmp
+/dev/loop0      1.2G  1.1G   46M  96% /mnt/bowl
+1797849067 12:31:07 disk-end rm /mnt/bowl/big.tmp
+1797849097 12:31:37 mem-start head -c 12800M /dev/zero | tail   (tail keeps it all in memory, stopped after 70 s)
+1797849166 12:32:46 mem-end
+1797849206 12:33:26 done
+1797849252 12:34:12 ramp-start: one more 'yes' every 120 s, 12 cores
+1797849430 12:37:10 zombies-start for i in 1 2 3 4; do bash -c "sleep 1 & exec sleep 40" & done
+1797849470 12:37:50 zombies-end
+1797849479 12:37:59 zombies-again (same command, for the screenshot)
+1797849519 12:38:39 zombies-end
+1797850812 13:00:12 ramp-end
