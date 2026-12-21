@@ -1,0 +1,12 @@
+# Safety rules for every container. docker-compose.yml applies them with "extends".
+# The last rule, "never run as root", is the USER line in each Dockerfile.
+services:
+  safe:
+    read_only: true               # the container cannot change its own files
+    cap_drop: [ALL]               # no special root powers (mount, kill, raw network...)
+    security_opt:
+      - no-new-privileges:true    # a program inside can never become root
+    pids_limit: 64                # a fork bomb stops at 64 processes
+    mem_limit: 128m               # the monitor must not become the problem
+    init: true                    # a tiny first process that stops cleanly
+    restart: unless-stopped

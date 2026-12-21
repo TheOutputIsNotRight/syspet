@@ -1,0 +1,11 @@
+yes
+tail
+ps
+dockerd
+containerd
+node
+chrome
+firefox
+code
+gnome-shell
+Xorg
