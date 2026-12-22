@@ -26,12 +26,12 @@ Every value is a whole number, because bash can only compare whole numbers.
 Alerts use pipes, because their messages are sentences and may contain commas:
 `epoch|part|message`.
 
-## B. Thresholds
+## B. Thresholds (final)
 
-Final values, in `config/miro.conf`. Measured on Zeyad's machine (WSL, 12 cores,
-15.6 GB) on 21 December 2026: [evidence/stress-diary/zeyad.md](evidence/stress-diary/zeyad.md).
+These are our final limits, set in `config/miro.conf`. We chose each one from our
+own measurements on Zeyad's machine (WSL, 12 cores, 15.6 GB) on 21 December 2026: [evidence/stress-diary/zeyad.md](evidence/stress-diary/zeyad.md).
 
-| Setting | Value | Idle | Under stress | Why |
+| Setting | Final value | Idle | Under stress | Why |
 |---|---|---|---|---|
 | `CPU_MAX` | 70% | 0% | 99% within 5 s | far above idle, so a real load crosses it at once; a few busy cores do not |
 | `LOAD_MAX` | 100% | 1% | 86% after 2 min | one waiting process per core. It is for long overloads; the 1-minute average climbs too slowly for short ones, which `CPU_MAX` catches |

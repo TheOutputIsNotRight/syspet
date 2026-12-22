@@ -23,6 +23,7 @@ their own entries** below for anything they ask an AI from now on.
 | 21 Dec | A PDF to study the project for the discussion | `SysPet-Study-Guide.pdf` (not in the repository) | Kept |
 | 21 Dec | Remove the "Co-Authored-By: Claude" line from the commit messages | Rewrote the commit messages; this log is where the AI use is recorded instead | Kept |
 | 21 Dec | Do as much of what is left as possible | Ran Zeyad's stress diary on his machine, the brain's backtest and a slow CPU ramp; wrote the bug stories (reproduced again), this log, a draft decision log, and filled in the measured thresholds in `DESIGN.md` | Kept; the decision log was rewritten to be concise on 22 Dec |
+| 22 Dec | Decide the final limits | The final thresholds from the measurements, written in `DESIGN.md` and `config/miro.conf`; no value changed | Kept |
 
 ## What the AI did *not* do
 

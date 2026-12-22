@@ -41,7 +41,7 @@ Then open **Last hour** (the report) and show a few lines of the history:
 | The TA asks | Change | Then |
 |---|---|---|
 | Change the log interval | `INTERVAL=2` in `config/miro.conf` | nothing: read on the next loop |
-| Change a threshold | e.g. `CPU_MAX=30` in `config/miro.conf` | nothing |
+| Change a threshold | e.g. `CPU_MAX=30` in `config/miro.conf` | nothing; set it back to our final 70 after |
 | Add a new mood | one entry in `web/moods.js` (see below) | `docker compose up -d --build web` |
 | The pet sleeps after midnight | sleeping entry in `web/moods.js`: `when: s => isQuiet(s) \|\| new Date().getHours() < 6,` | rebuild `web` |
 | Alert on a new metric | see below | rebuild `collector` |

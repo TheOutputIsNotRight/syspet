@@ -34,7 +34,9 @@ For each component: the options, what we chose, and why.
 
 ## Thresholds
 - **Options:** default values from the internet, or our own measurements
-- **Chose:** our measurements (`DESIGN.md` section B).
+- **Chose:** our own measurements. Final limits: CPU 70%, load 100% of the cores,
+  memory 80%, disk 85%, temperature 80 °C, 3 zombies, sleep below 3% CPU for 5 minutes,
+  an unknown process above 50% CPU (details in `DESIGN.md` section B).
 - **Why:** each limit sits far above our idle value and is reached within seconds by
   the matching stress test, so Miro reacts to real load and stays calm otherwise.
 
