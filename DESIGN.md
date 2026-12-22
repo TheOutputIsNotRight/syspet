@@ -28,22 +28,22 @@ Alerts use pipes, because their messages are sentences and may contain commas:
 
 ## B. Thresholds
 
-They live in `config/miro.conf`. **The current values are starting points.**
-Replace them after the stress diary and write the measurement next to each one.
+Final values, in `config/miro.conf`. Measured on Zeyad's machine (WSL, 12 cores,
+15.6 GB) on 21 December 2026: [evidence/stress-diary/zeyad.md](evidence/stress-diary/zeyad.md).
 
-Measured on Zeyad's machine (WSL, 12 cores, 15.6 GB) on 21 December 2026; see
-[evidence/stress-diary/zeyad.md](evidence/stress-diary/zeyad.md). **Add a column
-for each member's machine**, then agree on the final values.
-
-| Setting | Now | Idle (Zeyad) | Under stress (Zeyad) | Why this value |
+| Setting | Value | Idle | Under stress | Why |
 |---|---|---|---|---|
-| `CPU_MAX` | 70% | 0% | 99% (12 `yes`) | far above idle and reached within 5 s of real load; low enough that a few busy cores do not count |
-| `LOAD_MAX` | 100% | 1% | 86% after 2 min | one waiting process per core. It never fired in a 2-minute test because the 1-minute average climbs slowly; it is for long overloads, CPU % catches short ones |
-| `MEM_MAX` | 80% | 4% | 85% (12.8 GB held) | idle is very low because cache counts as available; 80% still leaves about 3 GB free |
-| `DISK_MAX` | 85% | 1% (bowl) | 96% (1 GB in the 1.2 GB bowl) | 15% free is when filling up becomes urgent on a normal disk |
-| `TEMP_MAX` | 80 °C | no sensor | no sensor | WSL has no sensor; 80 °C is where laptop CPUs start to slow down. Needs a member with real Linux to check |
-| `ZOMBIE_MAX` | 3 | 0 | 4 (made on purpose) | a healthy machine has 0; one or two can appear for a moment |
-| `SLEEP_CPU` | 3% | 0% | | idle never went above 0% for 2 minutes, so 3% means "nothing is happening" |
+| `CPU_MAX` | 70% | 0% | 99% within 5 s | far above idle, so a real load crosses it at once; a few busy cores do not |
+| `LOAD_MAX` | 100% | 1% | 86% after 2 min | one waiting process per core. It is for long overloads; the 1-minute average climbs too slowly for short ones, which `CPU_MAX` catches |
+| `MEM_MAX` | 80% | 4% | 85% (12.8 GB held) | idle is low because cache counts as available; at 80% about 3 GB is still free |
+| `DISK_MAX` | 85% | 1% | 96% (1 GB in the bowl) | with 15% free, a full disk is close |
+| `TEMP_MAX` | 80 °C | no sensor | no sensor | where laptop CPUs start to slow down; WSL has no sensor, so zombies cover "feverish" |
+| `ZOMBIE_MAX` | 3 | 0 | 4 (made on purpose) | a healthy machine has 0; 4 means a parent is not collecting its children |
+| `SLEEP_CPU` | 3% | 0% | | idle never went above 0%, so 3% means "nothing is happening" |
+| `SLEEP_MIN` | 5 min | | | a short pause should not put him to sleep |
+| `HOG_CPU` | 50% | | `head` at 58% was caught | an unknown program using half a core for 5 s is worth a look |
+| `SCARED_MIN` | 2 min | | | long enough to see on the page |
+| `BUSY_NET` | 500 KB/s | 0 KB/s | | far above our background traffic |
 
 ## C. Personality
 
