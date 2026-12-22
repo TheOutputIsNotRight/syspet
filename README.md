@@ -38,20 +38,6 @@ its own virtual machine, so Miro would not see Ubuntu's processes and ports.
 | The brain | Naira | `brain/` | `brain` | [brain/README.md](brain/README.md) |
 | The guard dog | Youssef | `guard/` | `guard-dog` | [guard/README.md](guard/README.md) |
 
-### Who drew which face
-
-Every member draws at least one. Fill this in when the final faces are in.
-
-| Mood | Drawn by |
-|---|---|
-| Happy | |
-| Tired | |
-| Hungry | |
-| Feverish | |
-| Scared | |
-| Worried | |
-| Sleeping | |
-
 ## How the parts talk
 
 They never call each other. They share one folder, `/data`:

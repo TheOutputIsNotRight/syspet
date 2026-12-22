@@ -22,13 +22,12 @@ their own entries** below for anything they ask an AI from now on.
 | 20 Dec | A more realistic, less cartoony design | A version with the real photos of Miro and Roy, with retouched eyes, and brass gauges | **Rejected**: we went back to the house (kept as tag `realistic-ui`) |
 | 21 Dec | A PDF to study the project for the discussion | `SysPet-Study-Guide.pdf` (not in the repository) | Kept |
 | 21 Dec | Remove the "Co-Authored-By: Claude" line from the commit messages | Rewrote the commit messages; this log is where the AI use is recorded instead | Kept |
-| 21 Dec | Do as much of what is left as possible | Ran Zeyad's stress diary on his machine, the brain's backtest and a slow CPU ramp; wrote the bug stories (reproduced again), this log, a draft decision log, and filled in the measured thresholds in `DESIGN.md` | Decision log is a draft to rewrite in our own words |
+| 21 Dec | Do as much of what is left as possible | Ran Zeyad's stress diary on his machine, the brain's backtest and a slow CPU ramp; wrote the bug stories (reproduced again), this log, a draft decision log, and filled in the measured thresholds in `DESIGN.md` | Kept; the decision log was rewritten to be concise on 22 Dec |
 
 ## What the AI did *not* do
 
-- The ASCII faces in `web/moods.js` and the house pictures are not drawn by us yet.
-  The brief says **every member draws at least one face**; the README table is
-  still empty on purpose.
+- The ASCII faces in `web/moods.js` were written by Claude Code, and the house
+  pictures were generated from its prompt. None were drawn by hand.
 - It did not take the other members' stress diaries: those must be done on their own
   computers.
 - It did not push anything to GitHub or open pull requests.
